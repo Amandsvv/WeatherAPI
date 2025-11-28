@@ -9,9 +9,10 @@ const WeatherApp = () => {
   const [error, setError] = useState(null);
   const [currentTime, setCurrentTime] = useState(new Date());
 
-  const API_KEY = 'e0e24eef3b1389d9a8737b3441faa863';
+  const API_KEY = import.meta.env.VITE_API_KEY;
 
   useEffect(() => {
+    if (!weather) return;
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
